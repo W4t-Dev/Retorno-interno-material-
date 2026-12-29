@@ -1,0 +1,283 @@
+data,area,material,peso_t,conforme,destino
+2025-01-01,Área 4,pregos,3.1,1,consumo_interno
+2025-01-01,Área 4,peças curtas,4.0,1,consumo_interno
+2025-01-02,Área 1,tarugos,4.97,0,retrabalho
+2025-01-02,Área 1,sucata de processo,5.47,1,consumo_interno
+2025-01-02,Área 7,tarugos,10.5,1,consumo_interno
+2025-01-02,Área 5,sucata de processo,1.97,0,retrabalho
+2025-01-04,Área 5,tarugos,6.86,0,retrabalho
+2025-01-04,Área 5,sucata de processo,3.07,1,descarte
+2025-01-05,Área 3,sucata de processo,2.87,1,consumo_interno
+2025-01-08,Área 7,peças curtas,8.14,0,retrabalho
+2025-01-11,Área 3,pregos,7.15,0,descarte
+2025-01-11,Área 5,tarugos,2.47,1,consumo_interno
+2025-01-12,Área 5,pregos,10.55,1,consumo_interno
+2025-01-12,Área 5,tarugos,2.17,0,retrabalho
+2025-01-13,Área 2,peças curtas,2.29,0,retrabalho
+2025-01-13,Área 1,peças curtas,2.14,1,consumo_interno
+2025-01-14,Área 1,tarugos,8.76,1,descarte
+2025-01-16,Área 1,peças curtas,5.77,1,consumo_interno
+2025-01-17,Área 4,pregos,8.43,1,consumo_interno
+2025-01-18,Área 4,pregos,5.92,0,retrabalho
+2025-01-20,Área 6,tarugos,5.84,0,retrabalho
+2025-01-22,Área 7,sucata de processo,5.28,0,descarte
+2025-01-23,Área 3,sucata de processo,4.2,0,retrabalho
+2025-01-25,Área 3,peças curtas,8.51,1,consumo_interno
+2025-01-27,Área 6,peças curtas,2.48,1,consumo_interno
+2025-01-27,Área 1,pregos,6.0,0,retrabalho
+2025-01-27,Área 4,pregos,8.21,0,descarte
+2025-02-01,Área 3,peças curtas,4.28,1,consumo_interno
+2025-02-03,Área 7,tarugos,10.14,0,descarte
+2025-02-05,Área 5,sucata de processo,7.74,0,descarte
+2025-02-05,Área 1,tarugos,9.09,1,consumo_interno
+2025-02-05,Área 5,tarugos,9.79,0,retrabalho
+2025-02-06,Área 3,peças curtas,6.56,1,consumo_interno
+2025-02-06,Área 2,tarugos,2.94,0,descarte
+2025-02-08,Área 5,peças curtas,9.16,0,retrabalho
+2025-02-08,Área 2,sucata de processo,4.88,0,descarte
+2025-02-08,Área 4,peças curtas,4.71,1,consumo_interno
+2025-02-09,Área 3,pregos,6.0,0,retrabalho
+2025-02-09,Área 4,pregos,3.34,1,consumo_interno
+2025-02-09,Área 5,sucata de processo,9.42,1,consumo_interno
+2025-02-10,Área 6,tarugos,8.11,0,descarte
+2025-02-15,Área 4,sucata de processo,4.46,1,consumo_interno
+2025-02-15,Área 6,sucata de processo,9.36,1,consumo_interno
+2025-02-16,Área 2,sucata de processo,9.0,0,descarte
+2025-02-17,Área 3,peças curtas,8.06,1,consumo_interno
+2025-02-18,Área 1,pregos,7.98,1,consumo_interno
+2025-02-20,Área 7,tarugos,6.05,1,descarte
+2025-02-24,Área 3,sucata de processo,9.37,1,consumo_interno
+2025-02-24,Área 4,sucata de processo,5.31,1,consumo_interno
+2025-02-24,Área 2,sucata de processo,10.87,0,retrabalho
+2025-02-25,Área 7,peças curtas,3.14,0,retrabalho
+2025-02-26,Área 6,pregos,10.57,0,retrabalho
+2025-03-02,Área 7,peças curtas,4.07,1,consumo_interno
+2025-03-02,Área 1,tarugos,8.46,0,descarte
+2025-03-03,Área 1,peças curtas,10.73,1,consumo_interno
+2025-03-03,Área 5,peças curtas,2.13,0,descarte
+2025-03-04,Área 5,tarugos,3.86,0,descarte
+2025-03-06,Área 2,pregos,7.47,0,retrabalho
+2025-03-06,Área 2,pregos,5.74,0,retrabalho
+2025-03-08,Área 2,sucata de processo,10.94,1,consumo_interno
+2025-03-08,Área 3,peças curtas,9.41,1,consumo_interno
+2025-03-09,Área 5,peças curtas,9.48,0,descarte
+2025-03-09,Área 4,peças curtas,2.03,1,consumo_interno
+2025-03-10,Área 7,tarugos,10.02,1,consumo_interno
+2025-03-11,Área 5,sucata de processo,10.3,0,retrabalho
+2025-03-12,Área 3,tarugos,8.36,1,consumo_interno
+2025-03-13,Área 3,tarugos,9.45,0,retrabalho
+2025-03-14,Área 1,pregos,10.41,1,consumo_interno
+2025-03-15,Área 3,tarugos,7.88,1,consumo_interno
+2025-03-15,Área 6,tarugos,5.15,1,consumo_interno
+2025-03-15,Área 5,peças curtas,4.07,1,consumo_interno
+2025-03-16,Área 5,peças curtas,8.14,1,consumo_interno
+2025-03-16,Área 6,pregos,2.35,1,consumo_interno
+2025-03-16,Área 2,sucata de processo,2.51,0,retrabalho
+2025-03-16,Área 5,sucata de processo,10.72,0,retrabalho
+2025-03-17,Área 4,tarugos,8.72,1,consumo_interno
+2025-03-17,Área 6,peças curtas,10.41,1,consumo_interno
+2025-03-17,Área 6,pregos,7.19,0,retrabalho
+2025-03-20,Área 5,peças curtas,8.08,0,retrabalho
+2025-03-22,Área 3,peças curtas,3.9,1,consumo_interno
+2025-03-22,Área 7,pregos,5.36,1,consumo_interno
+2025-03-24,Área 1,sucata de processo,9.91,1,consumo_interno
+2025-04-03,Área 4,tarugos,4.25,1,consumo_interno
+2025-04-04,Área 4,sucata de processo,6.81,1,consumo_interno
+2025-04-05,Área 3,pregos,7.69,0,retrabalho
+2025-04-05,Área 1,sucata de processo,2.08,0,retrabalho
+2025-04-06,Área 1,pregos,5.13,0,retrabalho
+2025-04-07,Área 2,tarugos,2.36,1,consumo_interno
+2025-04-08,Área 6,sucata de processo,6.19,1,consumo_interno
+2025-04-09,Área 7,tarugos,9.54,1,consumo_interno
+2025-04-13,Área 7,pregos,8.35,0,descarte
+2025-04-13,Área 3,peças curtas,5.45,0,retrabalho
+2025-04-15,Área 7,tarugos,10.94,1,consumo_interno
+2025-04-15,Área 3,sucata de processo,3.49,1,consumo_interno
+2025-04-16,Área 4,tarugos,3.01,0,retrabalho
+2025-04-17,Área 5,tarugos,7.76,1,consumo_interno
+2025-04-18,Área 3,peças curtas,1.83,1,consumo_interno
+2025-04-19,Área 1,sucata de processo,1.71,0,retrabalho
+2025-04-19,Área 5,peças curtas,7.75,1,consumo_interno
+2025-04-19,Área 1,peças curtas,8.6,0,retrabalho
+2025-04-20,Área 6,peças curtas,1.92,1,consumo_interno
+2025-04-20,Área 7,pregos,9.93,1,consumo_interno
+2025-04-21,Área 4,peças curtas,10.14,0,descarte
+2025-04-22,Área 6,peças curtas,2.31,1,consumo_interno
+2025-04-22,Área 2,sucata de processo,4.01,0,retrabalho
+2025-04-22,Área 3,tarugos,7.36,1,consumo_interno
+2025-04-23,Área 2,sucata de processo,4.26,1,consumo_interno
+2025-04-27,Área 7,tarugos,9.35,0,retrabalho
+2025-05-01,Área 3,pregos,9.47,1,consumo_interno
+2025-05-01,Área 2,tarugos,5.54,0,descarte
+2025-05-01,Área 5,pregos,10.97,1,consumo_interno
+2025-05-02,Área 3,tarugos,1.99,1,consumo_interno
+2025-05-05,Área 2,pregos,5.64,0,retrabalho
+2025-05-05,Área 2,tarugos,10.44,1,consumo_interno
+2025-05-08,Área 5,tarugos,7.63,1,consumo_interno
+2025-05-09,Área 3,tarugos,6.23,0,retrabalho
+2025-05-09,Área 5,sucata de processo,8.14,1,consumo_interno
+2025-05-11,Área 2,pregos,3.95,1,consumo_interno
+2025-05-14,Área 2,peças curtas,3.82,1,consumo_interno
+2025-05-15,Área 5,peças curtas,7.62,1,consumo_interno
+2025-05-17,Área 7,sucata de processo,10.74,0,descarte
+2025-05-17,Área 5,peças curtas,5.19,1,consumo_interno
+2025-05-18,Área 5,peças curtas,8.34,1,consumo_interno
+2025-05-18,Área 2,peças curtas,5.99,1,consumo_interno
+2025-05-19,Área 4,tarugos,2.19,0,descarte
+2025-05-21,Área 4,sucata de processo,10.56,0,retrabalho
+2025-05-22,Área 4,tarugos,3.09,1,consumo_interno
+2025-05-22,Área 5,peças curtas,2.38,1,consumo_interno
+2025-05-23,Área 1,pregos,3.91,1,descarte
+2025-05-24,Área 6,pregos,5.36,1,consumo_interno
+2025-05-24,Área 7,sucata de processo,5.14,1,consumo_interno
+2025-05-25,Área 4,tarugos,6.74,0,retrabalho
+2025-05-26,Área 4,tarugos,9.21,1,consumo_interno
+2025-05-26,Área 4,peças curtas,5.8,1,consumo_interno
+2025-05-27,Área 2,sucata de processo,6.5,1,consumo_interno
+2025-05-28,Área 5,tarugos,4.93,1,consumo_interno
+2025-06-05,Área 4,peças curtas,1.58,0,descarte
+2025-06-07,Área 4,peças curtas,4.46,0,retrabalho
+2025-06-08,Área 4,tarugos,8.11,1,descarte
+2025-06-08,Área 3,pregos,2.54,0,retrabalho
+2025-06-08,Área 4,sucata de processo,10.15,1,consumo_interno
+2025-06-08,Área 2,peças curtas,4.17,1,consumo_interno
+2025-06-09,Área 2,tarugos,10.04,1,descarte
+2025-06-09,Área 3,pregos,8.51,1,consumo_interno
+2025-06-10,Área 1,tarugos,1.73,1,descarte
+2025-06-12,Área 3,sucata de processo,3.11,1,consumo_interno
+2025-06-12,Área 4,tarugos,6.83,1,consumo_interno
+2025-06-12,Área 7,tarugos,6.36,1,consumo_interno
+2025-06-13,Área 2,tarugos,9.07,0,retrabalho
+2025-06-13,Área 1,peças curtas,1.72,1,consumo_interno
+2025-06-13,Área 1,sucata de processo,1.83,1,consumo_interno
+2025-06-14,Área 1,tarugos,6.08,1,consumo_interno
+2025-06-14,Área 1,tarugos,4.02,1,consumo_interno
+2025-06-15,Área 7,sucata de processo,9.0,1,consumo_interno
+2025-06-16,Área 2,pregos,6.64,1,consumo_interno
+2025-06-16,Área 6,sucata de processo,3.15,1,consumo_interno
+2025-06-17,Área 6,sucata de processo,1.8,1,consumo_interno
+2025-06-20,Área 1,pregos,8.59,1,consumo_interno
+2025-06-21,Área 4,tarugos,3.94,1,consumo_interno
+2025-06-22,Área 2,tarugos,8.91,1,consumo_interno
+2025-06-23,Área 6,pregos,2.03,1,descarte
+2025-06-23,Área 1,peças curtas,5.24,1,consumo_interno
+2025-06-23,Área 7,peças curtas,7.27,0,retrabalho
+2025-06-24,Área 1,tarugos,10.35,0,descarte
+2025-06-24,Área 4,tarugos,7.5,1,consumo_interno
+2025-06-25,Área 7,pregos,9.31,0,retrabalho
+2025-07-01,Área 7,pregos,5.39,1,consumo_interno
+2025-07-01,Área 4,peças curtas,5.53,1,consumo_interno
+2025-07-02,Área 1,tarugos,6.01,1,consumo_interno
+2025-07-02,Área 5,tarugos,7.85,1,consumo_interno
+2025-07-02,Área 1,peças curtas,2.28,1,consumo_interno
+2025-07-03,Área 2,tarugos,9.06,1,consumo_interno
+2025-07-04,Área 7,sucata de processo,7.81,1,consumo_interno
+2025-07-04,Área 4,sucata de processo,8.66,1,descarte
+2025-07-06,Área 2,pregos,4.19,0,descarte
+2025-07-06,Área 6,peças curtas,7.4,1,consumo_interno
+2025-07-07,Área 3,tarugos,7.19,1,consumo_interno
+2025-07-09,Área 2,peças curtas,7.67,1,consumo_interno
+2025-07-10,Área 4,tarugos,4.47,1,consumo_interno
+2025-07-10,Área 2,tarugos,10.77,0,descarte
+2025-07-12,Área 1,pregos,3.71,0,descarte
+2025-07-12,Área 4,peças curtas,2.73,0,retrabalho
+2025-07-12,Área 1,peças curtas,3.85,0,retrabalho
+2025-07-12,Área 4,pregos,2.37,1,consumo_interno
+2025-07-13,Área 6,pregos,5.74,1,consumo_interno
+2025-07-14,Área 1,pregos,7.62,1,consumo_interno
+2025-07-15,Área 5,pregos,8.86,1,consumo_interno
+2025-07-15,Área 5,pregos,7.67,1,consumo_interno
+2025-07-15,Área 7,peças curtas,9.2,0,descarte
+2025-07-16,Área 2,peças curtas,1.9,1,consumo_interno
+2025-07-17,Área 1,tarugos,8.64,1,consumo_interno
+2025-07-20,Área 4,sucata de processo,3.73,1,consumo_interno
+2025-07-21,Área 5,pregos,3.57,1,consumo_interno
+2025-07-21,Área 2,sucata de processo,8.11,1,consumo_interno
+2025-07-21,Área 4,tarugos,10.09,1,consumo_interno
+2025-07-26,Área 4,tarugos,6.94,1,consumo_interno
+2025-07-27,Área 5,peças curtas,10.34,1,consumo_interno
+2025-08-01,Área 7,tarugos,10.96,1,consumo_interno
+2025-08-04,Área 3,sucata de processo,8.51,1,consumo_interno
+2025-08-04,Área 5,pregos,6.57,1,consumo_interno
+2025-08-04,Área 1,peças curtas,2.85,1,consumo_interno
+2025-08-05,Área 2,pregos,7.43,1,consumo_interno
+2025-08-06,Área 3,pregos,10.1,1,consumo_interno
+2025-08-06,Área 5,tarugos,4.32,1,consumo_interno
+2025-08-07,Área 2,sucata de processo,4.23,1,consumo_interno
+2025-08-07,Área 2,sucata de processo,3.03,1,consumo_interno
+2025-08-10,Área 5,sucata de processo,5.47,1,consumo_interno
+2025-08-10,Área 6,tarugos,10.94,1,consumo_interno
+2025-08-12,Área 7,sucata de processo,6.77,1,consumo_interno
+2025-08-12,Área 5,peças curtas,4.92,1,consumo_interno
+2025-08-13,Área 2,pregos,2.59,0,retrabalho
+2025-08-16,Área 2,pregos,7.35,1,consumo_interno
+2025-08-16,Área 2,tarugos,1.71,1,consumo_interno
+2025-08-17,Área 6,sucata de processo,3.86,1,consumo_interno
+2025-08-17,Área 6,sucata de processo,9.23,1,consumo_interno
+2025-08-18,Área 1,sucata de processo,3.26,0,retrabalho
+2025-08-18,Área 1,sucata de processo,9.52,1,consumo_interno
+2025-08-21,Área 7,pregos,7.15,1,consumo_interno
+2025-08-21,Área 1,tarugos,4.69,0,retrabalho
+2025-08-22,Área 7,peças curtas,2.12,0,descarte
+2025-08-22,Área 7,pregos,5.32,1,consumo_interno
+2025-08-24,Área 6,sucata de processo,3.17,1,consumo_interno
+2025-08-26,Área 2,peças curtas,5.78,1,consumo_interno
+2025-08-28,Área 5,pregos,8.46,1,consumo_interno
+2025-08-28,Área 3,tarugos,4.03,1,consumo_interno
+2025-09-01,Área 4,peças curtas,6.92,1,consumo_interno
+2025-09-02,Área 2,tarugos,8.12,1,consumo_interno
+2025-09-02,Área 7,tarugos,9.34,1,consumo_interno
+2025-09-04,Área 1,peças curtas,4.78,1,consumo_interno
+2025-09-04,Área 2,tarugos,9.02,1,consumo_interno
+2025-09-05,Área 6,peças curtas,10.76,1,consumo_interno
+2025-09-06,Área 6,pregos,3.32,1,consumo_interno
+2025-09-07,Área 6,tarugos,6.96,1,consumo_interno
+2025-09-10,Área 3,sucata de processo,10.06,1,consumo_interno
+2025-09-11,Área 4,pregos,1.7,1,consumo_interno
+2025-09-13,Área 7,sucata de processo,5.99,1,consumo_interno
+2025-09-13,Área 6,tarugos,5.51,1,consumo_interno
+2025-09-14,Área 5,tarugos,4.79,1,consumo_interno
+2025-09-16,Área 7,pregos,7.37,1,consumo_interno
+2025-09-16,Área 1,sucata de processo,8.1,0,retrabalho
+2025-09-16,Área 7,tarugos,7.47,0,descarte
+2025-09-17,Área 3,pregos,7.6,1,consumo_interno
+2025-09-17,Área 1,peças curtas,3.97,0,retrabalho
+2025-09-17,Área 2,pregos,8.74,1,consumo_interno
+2025-09-17,Área 2,pregos,4.36,1,consumo_interno
+2025-09-19,Área 7,pregos,3.39,1,consumo_interno
+2025-09-19,Área 3,pregos,6.99,1,descarte
+2025-09-19,Área 2,peças curtas,4.67,1,consumo_interno
+2025-09-20,Área 5,tarugos,6.87,1,consumo_interno
+2025-09-20,Área 6,tarugos,4.81,1,consumo_interno
+2025-09-21,Área 2,sucata de processo,2.71,1,consumo_interno
+2025-09-22,Área 1,sucata de processo,2.52,0,retrabalho
+2025-09-23,Área 7,pregos,10.15,1,consumo_interno
+2025-09-23,Área 2,sucata de processo,3.08,1,consumo_interno
+2025-09-27,Área 4,pregos,3.11,1,consumo_interno
+2025-10-02,Área 3,peças curtas,3.03,1,descarte
+2025-10-02,Área 1,tarugos,5.48,1,consumo_interno
+2025-10-03,Área 7,peças curtas,5.96,1,descarte
+2025-10-04,Área 3,peças curtas,9.91,1,consumo_interno
+2025-10-05,Área 3,sucata de processo,5.95,1,consumo_interno
+2025-10-05,Área 7,sucata de processo,4.87,1,consumo_interno
+2025-10-06,Área 6,tarugos,3.36,0,descarte
+2025-10-08,Área 3,peças curtas,3.96,1,consumo_interno
+2025-10-08,Área 7,sucata de processo,8.16,1,consumo_interno
+2025-10-10,Área 6,pregos,5.63,1,consumo_interno
+2025-10-11,Área 3,tarugos,10.0,1,consumo_interno
+2025-10-12,Área 5,pregos,2.54,1,consumo_interno
+2025-10-13,Área 6,pregos,10.84,1,consumo_interno
+2025-10-14,Área 6,sucata de processo,3.5,1,consumo_interno
+2025-10-15,Área 1,peças curtas,3.94,1,consumo_interno
+2025-10-16,Área 5,tarugos,7.57,1,consumo_interno
+2025-10-16,Área 4,tarugos,7.76,1,consumo_interno
+2025-10-17,Área 3,tarugos,9.55,1,descarte
+2025-10-17,Área 2,sucata de processo,5.89,1,consumo_interno
+2025-10-20,Área 7,sucata de processo,6.42,1,consumo_interno
+2025-10-21,Área 3,tarugos,5.19,1,consumo_interno
+2025-10-23,Área 6,peças curtas,3.88,1,consumo_interno
+2025-10-25,Área 1,pregos,7.56,1,consumo_interno
+2025-10-26,Área 6,pregos,4.9,1,consumo_interno
+2025-10-28,Área 7,sucata de processo,8.09,1,consumo_interno
+2025-10-28,Área 2,peças curtas,7.96,1,consumo_interno
+2025-10-28,Área 4,tarugos,2.31,1,descarte
