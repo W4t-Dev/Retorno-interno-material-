@@ -4,6 +4,14 @@
 > os registros usados no código são **simulados** e os resultados reais são
 > descritos apenas de forma qualitativa.
 
+## 🚀 Demonstração ao vivo
+
+**👉 [Abrir o dashboard publicado](https://iwsdymsfiejffu7nzejmuq.streamlit.app/)**
+
+Dashboard em Streamlit com filtros por área, período e destino, evolução
+mensal da conformidade, formulário de registro de entregas e persistência em
+SQLite — tudo com dados simulados.
+
 ## O problema
 
 Material metálico gerado durante a produção chegava misturado e sem
@@ -83,17 +91,10 @@ métricas refletem o registro na hora.
 python -m unittest discover -s tests
 ```
 
-## Demonstração
+## Publicação
 
-O repositório está pronto para publicação no **Streamlit Cloud** (deploy em
-um clique, sem segredos nem banco externo — o SQLite é gerado do CSV
-simulado na inicialização). Passo a passo:
-
-1. Acesse https://share.streamlit.io e entre com a conta do GitHub.
-2. Clique em **Create app** → **Deploy a public app from GitHub**.
-3. Selecione o repositório `W4t-Dev/Retorno-interno-material-`, branch
-   `main` e arquivo principal `app/dashboard.py`.
-4. Clique em **Deploy** e aguarde a instalação das dependências.
+O dashboard está publicado no **Streamlit Cloud**:
+https://iwsdymsfiejffu7nzejmuq.streamlit.app/
 
 > Observação: registros feitos pelo formulário na nuvem não persistem entre
 > reinicializações do app (filesystem efêmero) — é uma demonstração com
@@ -106,7 +107,7 @@ simulado na inicialização). Passo a passo:
 - [x] Testes automatizados da lógica e do banco
 - [x] Formulário de registro de entregas
 - [x] Migrar o CSV simulado para SQLite
-- [ ] Publicar o dashboard no Streamlit Cloud (repo pronto; falta o clique de deploy)
+- [x] Publicar o dashboard no Streamlit Cloud — https://iwsdymsfiejffu7nzejmuq.streamlit.app/
 
 ## Tecnologias
 
