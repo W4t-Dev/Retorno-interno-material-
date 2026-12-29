@@ -55,6 +55,9 @@ registro de retorno interno, com dados simulados:
   conformidade, evolução da qualidade da separação e economia estimada.
 - `app/dashboard.py` — dashboard em Streamlit com indicadores, gráficos e
   acompanhamento de meta.
+- `app/logica.py` — lógica pura (filtragem, métricas, conformidade mensal),
+  separada da interface para ser testável.
+- `tests/test_logica.py` — testes automatizados da lógica.
 
 ### Como rodar o dashboard
 
@@ -62,6 +65,25 @@ registro de retorno interno, com dados simulados:
 pip install -r requirements.txt
 streamlit run app/dashboard.py
 ```
+
+O dashboard tem filtros na barra lateral (área, período/mês e destino);
+métricas e gráficos são recalculados sobre o recorte selecionado, incluindo
+o gráfico de evolução mensal da conformidade na origem.
+
+### Como rodar os testes
+
+```bash
+python -m unittest discover -s tests
+```
+
+## Roadmap
+
+- [x] Filtros por área, período e destino no dashboard
+- [x] Gráfico de evolução mensal da conformidade na origem
+- [x] Testes automatizados da lógica
+- [ ] Formulário de registro de entregas
+- [ ] Migrar o CSV simulado para SQLite
+- [ ] Publicar o dashboard no Streamlit Cloud
 
 ## Tecnologias
 
