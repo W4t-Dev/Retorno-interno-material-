@@ -1,17 +1,17 @@
 -- Modelagem do registro de retorno interno de material (dados simulados)
 
-CREATE TABLE areas (
+CREATE TABLE IF NOT EXISTS areas (
     id          INTEGER PRIMARY KEY,
-    nome        TEXT NOT NULL,
+    nome        TEXT NOT NULL UNIQUE,
     responsavel TEXT
 );
 
-CREATE TABLE materiais (
+CREATE TABLE IF NOT EXISTS materiais (
     id   INTEGER PRIMARY KEY,
-    nome TEXT NOT NULL
+    nome TEXT NOT NULL UNIQUE
 );
 
-CREATE TABLE registros (
+CREATE TABLE IF NOT EXISTS registros (
     id          INTEGER PRIMARY KEY,
     data        DATE NOT NULL,
     area_id     INTEGER NOT NULL REFERENCES areas(id),
