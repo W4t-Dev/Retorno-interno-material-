@@ -120,3 +120,33 @@ def ranking_areas(df, limite_pct=LIMITE_CONFORMIDADE_PCT):
     return ranking.sort_values(
         ["conformidade_pct", "volume_reaproveitado_t"], ascending=False
     ).reset_index(drop=True)
+
+
+def formatar_numero_br(valor, casas_decimais=1):
+    """Formata número no padrão brasileiro: milhar com ponto, decimal
+    com vírgula. Ex.: 1202.4 -> "1.202,4"; 541058 -> "541.058".
+    None/NaN viram "—" (para tabelas com lacuna)."""
+    if valor is None:
+        return "—"
+    try:
+        numero = float(valor)
+    except (TypeError, ValueError):
+        return "—"
+    if numero != numero:  # NaN
+        return "—"
+    texto = f"{numero:,.{casas_decimais}f}"  # padrão americano: 1,202.4
+    return texto.replace(",", "\0").replace(".", ",").replace("\0", ".")
+
+
+def formatar_percentual_br(valor, casas_decimais=1):
+    """Percentual brasileiro. Ex.: 66.8 -> "66,8%"."""
+    if formatar_numero_br(valor, casas_decimais) == "—":
+        return "—"
+    return f"{formatar_numero_br(valor, casas_decimais)}%"
+
+
+def formatar_moeda_br(valor, casas_decimais=0):
+    """Moeda brasileira sem centavos por padrão. Ex.: 541058 -> "R$ 541.058"."""
+    if formatar_numero_br(valor, casas_decimais) == "—":
+        return "—"
+    return f"R$ {formatar_numero_br(valor, casas_decimais)}"

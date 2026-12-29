@@ -153,3 +153,34 @@ class TestRankingAreas(unittest.TestCase):
     def test_recorte_vazio(self):
         from logica import ranking_areas
         self.assertTrue(ranking_areas(filtrar(self.df, areas=[])).empty)
+
+
+class TestFormatacaoBR(unittest.TestCase):
+    def test_milhar_com_ponto_decimal_com_virgula(self):
+        from logica import formatar_numero_br
+        self.assertEqual(formatar_numero_br(1202.4), "1.202,4")
+        self.assertEqual(formatar_numero_br(541058, 0), "541.058")
+        self.assertEqual(formatar_numero_br(1800, 0), "1.800")
+        self.assertEqual(formatar_numero_br(1234567.89, 2), "1.234.567,89")
+
+    def test_sem_milhar_e_zero(self):
+        from logica import formatar_numero_br
+        self.assertEqual(formatar_numero_br(72.7), "72,7")
+        self.assertEqual(formatar_numero_br(282, 0), "282")
+        self.assertEqual(formatar_numero_br(0), "0,0")
+
+    def test_negativo(self):
+        from logica import formatar_numero_br
+        self.assertEqual(formatar_numero_br(-1202.4), "-1.202,4")
+
+    def test_none_e_nan_viram_traco(self):
+        from logica import formatar_numero_br
+        self.assertEqual(formatar_numero_br(None), "—")
+        self.assertEqual(formatar_numero_br(float("nan")), "—")
+
+    def test_percentual_e_moeda(self):
+        from logica import formatar_moeda_br, formatar_percentual_br
+        self.assertEqual(formatar_percentual_br(66.8), "66,8%")
+        self.assertEqual(formatar_percentual_br(80, 0), "80%")
+        self.assertEqual(formatar_moeda_br(541058), "R$ 541.058")
+        self.assertEqual(formatar_moeda_br(None), "—")

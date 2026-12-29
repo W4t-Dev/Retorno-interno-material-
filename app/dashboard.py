@@ -8,6 +8,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -16,6 +17,9 @@ from logica import (  # noqa: E402
     LIMITE_CONFORMIDADE_PCT,
     conformidade_mensal,
     filtrar,
+    formatar_moeda_br,
+    formatar_numero_br,
+    formatar_percentual_br,
     metricas,
     preparar,
     progresso_meta,
@@ -65,6 +69,65 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+def exibir_grafico_br(serie_ou_df, tipo="bar", titulo_y="", cor="#1b7f79",
+                      cores=None, casas_decimais=1):
+    """Gráfico (barra/linha) com eixo e tooltip em formato brasileiro.
+
+    Aceita uma Series (uma série) ou um DataFrame longo com colunas
+    "categoria", "serie" e "valor". O eixo usa labelExpr do Vega para
+    trocar a vírgula de milhar por ponto; o tooltip mostra o valor já
+    formatado em pt-BR (1.202,4). Os dados não são alterados.
+    """
+    if hasattr(serie_ou_df, "items") and not hasattr(serie_ou_df, "columns"):
+        registros = [
+            {"categoria": str(categoria), "valor": float(valor),
+             "valor_fmt": formatar_numero_br(valor, casas_decimais)}
+            for categoria, valor in serie_ou_df.items()
+        ]
+        tem_serie = False
+    else:
+        registros = [
+            {"categoria": str(linha["categoria"]), "serie": str(linha["serie"]),
+             "valor": float(linha["valor"]),
+             "valor_fmt": formatar_numero_br(linha["valor"], casas_decimais)}
+            for _, linha in serie_ou_df.iterrows()
+        ]
+        tem_serie = True
+    marca = {"type": "line", "point": True, "strokeWidth": 2.5} if tipo == "line" \
+        else {"type": "bar", "cornerRadiusEnd": 4}
+    if not tem_serie:
+        marca["color"] = cor
+    codificacao = {
+        "x": {"field": "categoria", "type": "nominal", "sort": None,
+              "axis": {"title": None, "labelAngle": -30}},
+        "y": {"field": "valor", "type": "quantitative",
+              "axis": {"title": titulo_y,
+                       "labelExpr": "replace(format(datum.value, ',.0f'), ',', '.')"}},
+        "tooltip": [
+            {"field": "categoria", "type": "nominal", "title": " "},
+            {"field": "valor_fmt", "type": "nominal", "title": titulo_y},
+        ],
+    }
+    if tem_serie:
+        codificacao["color"] = {
+            "field": "serie", "type": "nominal",
+            "scale": {"range": cores or ["#1b7f79", "#c9a227"]},
+            "legend": {"title": None, "orient": "top"},
+        }
+        codificacao["tooltip"].insert(
+            1, {"field": "serie", "type": "nominal", "title": "Série"})
+    especificacao = {
+        "data": {"values": registros},
+        "mark": marca,
+        "encoding": codificacao,
+        "height": 320,
+        "config": {"view": {"stroke": None},
+                   "axis": {"gridColor": "#e3edf2", "labelColor": "#4a6572",
+                            "titleColor": "#4a6572"}},
+    }
+    st.vega_lite_chart(especificacao, use_container_width=True)
+
+
 st.title("Retorno Interno de Material")
 st.markdown(
     '<p class="subtitulo">Material que voltaria como descarte, reaproveitado '
@@ -100,16 +163,16 @@ with aba_painel:
         f"""
         <div class="kpi-grid">
           <div class="kpi"><div class="rotulo">Volume reaproveitado</div>
-            <div class="valor">{m['volume_reaproveitado_t']:,.1f} t</div>
+            <div class="valor">{formatar_numero_br(m['volume_reaproveitado_t'])} t</div>
             <div class="detalhe">retornou ao consumo interno</div></div>
           <div class="kpi dourado"><div class="rotulo">Economia estimada</div>
-            <div class="valor">R$ {m['economia_estimada_rs']:,.0f}</div>
+            <div class="valor">{formatar_moeda_br(m['economia_estimada_rs'])}</div>
             <div class="detalhe">insumo externo evitado (simulado)</div></div>
           <div class="kpi"><div class="rotulo">Conformidade na origem</div>
-            <div class="valor">{m['conformidade_pct']:.1f}%</div>
+            <div class="valor">{formatar_percentual_br(m['conformidade_pct'])}</div>
             <div class="detalhe">separado corretamente na área</div></div>
           <div class="kpi"><div class="rotulo">Registros</div>
-            <div class="valor">{m['registros']}</div>
+            <div class="valor">{formatar_numero_br(m['registros'], 0)}</div>
             <div class="detalhe">entregas no recorte selecionado</div></div>
         </div>
         """,
@@ -122,14 +185,14 @@ with aba_painel:
         detalhe_meta = "Meta simulada atingida no recorte selecionado."
     else:
         detalhe_meta = (
-            f"Faltam {meta['falta_t']:,.1f} t para atingir a meta simulada "
-            f"de {meta['meta_t']:,.0f} t."
+            f"Faltam {formatar_numero_br(meta['falta_t'])} t para atingir a meta simulada "
+            f"de {formatar_numero_br(meta['meta_t'], 0)} t."
         )
     st.markdown(
         f"""
         <div class="meta-caixa">
-          <div class="meta-texto">Meta de reaproveitamento: {meta['percentual']:.1f}% atingido
-            ({meta['realizado_t']:,.1f} t de {meta['meta_t']:,.0f} t)</div>
+          <div class="meta-texto">Meta de reaproveitamento: {formatar_percentual_br(meta['percentual'])} atingido
+            ({formatar_numero_br(meta['realizado_t'])} t de {formatar_numero_br(meta['meta_t'], 0)} t)</div>
           <div class="meta-barra"><div class="meta-preenchimento" style="width:{largura:.1f}%"></div></div>
           <div class="meta-detalhe">{detalhe_meta}</div>
         </div>
@@ -141,19 +204,28 @@ with aba_painel:
         st.warning("Nenhum registro para os filtros selecionados. Ajuste área, período ou destino na barra lateral.")
     else:
         st.subheader("Evolução da conformidade na origem (% conforme por mês)")
-        evolucao = conformidade_mensal(recorte).rename("Conformidade (%)").to_frame()
-        evolucao["Meta (%)"] = 90
-        st.line_chart(evolucao, color=["#1b7f79", "#c9a227"])
+        evolucao = conformidade_mensal(recorte)
+        dados_evolucao = [
+            {"categoria": mes, "serie": "Conformidade (%)", "valor": valor}
+            for mes, valor in evolucao.items()
+        ] + [
+            {"categoria": mes, "serie": "Meta (%)", "valor": 90.0}
+            for mes in evolucao.index
+        ]
+        exibir_grafico_br(pd.DataFrame(dados_evolucao), tipo="line",
+                          titulo_y="Conformidade (%)",
+                          cores=["#1b7f79", "#c9a227"])
 
         st.subheader("Volume reaproveitado por mês (t)")
-        st.bar_chart(volume_reaproveitado_mensal(recorte), color="#1b7f79")
+        exibir_grafico_br(volume_reaproveitado_mensal(recorte),
+                          titulo_y="Volume (t)", cor="#1b7f79")
 
         # --- Ranking de áreas ----------------------------------------------
         st.subheader("Ranking de áreas — conformidade na origem")
         ranking = ranking_areas(recorte)
-        st.bar_chart(
-            ranking.set_index("area")["conformidade_pct"].rename("Conformidade (%)"),
-            color="#16324f",
+        exibir_grafico_br(
+            ranking.set_index("area")["conformidade_pct"],
+            titulo_y="Conformidade (%)", cor="#16324f",
         )
         tabela = ranking.copy()
         tabela["Situação"] = tabela["situacao"].map(
@@ -169,9 +241,10 @@ with aba_painel:
             "Reaproveitado (t)", "Volume total (t)", "Situação"]]
         st.dataframe(
             tabela.style.format({
-                "Conformidade (%)": "{:.1f}",
-                "Reaproveitado (t)": "{:,.1f}",
-                "Volume total (t)": "{:,.1f}",
+                "Entregas": lambda v: formatar_numero_br(v, 0),
+                "Conformidade (%)": lambda v: formatar_numero_br(v),
+                "Reaproveitado (t)": lambda v: formatar_numero_br(v),
+                "Volume total (t)": lambda v: formatar_numero_br(v),
             }).apply(
                 lambda linha: [
                     "background-color: #fdf3d8" if linha["Situação"].endswith("atenção") else ""
@@ -183,17 +256,23 @@ with aba_painel:
         atencao = ranking[ranking["situacao"] == "atenção"]["area"].tolist()
         if atencao:
             st.caption(
-                f"Áreas abaixo de {LIMITE_CONFORMIDADE_PCT:.0f}% de conformidade "
+                f"Áreas abaixo de {formatar_percentual_br(LIMITE_CONFORMIDADE_PCT, 0)} de conformidade "
                 f"(precisam de atenção): {', '.join(atencao)}."
             )
         else:
-            st.caption(f"Todas as áreas acima de {LIMITE_CONFORMIDADE_PCT:.0f}% de conformidade no recorte.")
+            st.caption(f"Todas as áreas acima de {formatar_percentual_br(LIMITE_CONFORMIDADE_PCT, 0)} de conformidade no recorte.")
 
         st.subheader("Destino do material (t)")
-        st.bar_chart(volume_por_destino(recorte), color="#c9a227")
+        exibir_grafico_br(volume_por_destino(recorte),
+                          titulo_y="Volume (t)", cor="#c9a227")
 
         st.subheader("Registros recentes")
-        st.dataframe(recorte.sort_values("data", ascending=False).head(20), use_container_width=True)
+        recentes = recorte.sort_values("data", ascending=False).head(20)
+        st.dataframe(
+            recentes.style.format(
+                {"peso_t": lambda v: formatar_numero_br(v, 2)}),
+            use_container_width=True,
+        )
 
 with aba_registro:
     st.subheader("Registrar entrega de material")
