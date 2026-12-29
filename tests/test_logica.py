@@ -101,3 +101,55 @@ class TestConformidadeMensal(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestProgressoMeta(unittest.TestCase):
+    def setUp(self):
+        self.df = dados_exemplo()  # 16 t reaproveitadas
+
+    def test_percentual_e_falta(self):
+        from logica import progresso_meta
+        p = progresso_meta(self.df, meta_t=32)
+        self.assertEqual(p["realizado_t"], 16.0)
+        self.assertEqual(p["percentual"], 50.0)
+        self.assertEqual(p["falta_t"], 16.0)
+        self.assertFalse(p["atingida"])
+
+    def test_meta_atingida_sem_falta_negativa(self):
+        from logica import progresso_meta
+        p = progresso_meta(self.df, meta_t=10)
+        self.assertTrue(p["atingida"])
+        self.assertEqual(p["falta_t"], 0.0)
+        self.assertGreater(p["percentual"], 100.0)
+
+    def test_recorte_vazio(self):
+        from logica import progresso_meta
+        p = progresso_meta(filtrar(self.df, areas=[]), meta_t=1800)
+        self.assertEqual(p["realizado_t"], 0.0)
+        self.assertEqual(p["percentual"], 0.0)
+        self.assertEqual(p["falta_t"], 1800.0)
+
+
+class TestRankingAreas(unittest.TestCase):
+    def setUp(self):
+        self.df = dados_exemplo()
+
+    def test_ordem_e_situacao(self):
+        from logica import ranking_areas
+        ranking = ranking_areas(self.df, limite_pct=80)
+        # Área 1: 2/3 conformes (66,7%); Área 2: 0% -> ambas em atenção
+        self.assertEqual(list(ranking["area"]), ["Área 1", "Área 2"])
+        self.assertAlmostEqual(ranking.iloc[0]["conformidade_pct"], 200 / 3)
+        self.assertEqual(ranking.iloc[0]["volume_reaproveitado_t"], 16.0)
+        self.assertEqual(ranking.iloc[0]["volume_total_t"], 18.0)
+        self.assertTrue((ranking["situacao"] == "atenção").all())
+
+    def test_area_acima_do_limite_ok(self):
+        from logica import ranking_areas
+        ranking = ranking_areas(filtrar(self.df, meses=["2025-01"]), limite_pct=50)
+        self.assertEqual(ranking.iloc[0]["area"], "Área 1")
+        self.assertEqual(ranking.iloc[0]["situacao"], "ok")  # 100% em janeiro
+
+    def test_recorte_vazio(self):
+        from logica import ranking_areas
+        self.assertTrue(ranking_areas(filtrar(self.df, areas=[])).empty)

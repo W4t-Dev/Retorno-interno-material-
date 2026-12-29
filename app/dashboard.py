@@ -13,18 +13,65 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from banco import DESTINOS, carregar_registros, garantir_banco, inserir_registro  # noqa: E402
 from logica import (  # noqa: E402
+    LIMITE_CONFORMIDADE_PCT,
     conformidade_mensal,
-    conformidade_por_area,
     filtrar,
     metricas,
     preparar,
+    progresso_meta,
+    ranking_areas,
     volume_por_destino,
     volume_reaproveitado_mensal,
 )
 
 st.set_page_config(page_title="Retorno Interno de Material", layout="wide")
+
+# --- Visual clean: navy / teal / dourado discreto, bom no celular ---------
+st.markdown(
+    """
+    <style>
+    .block-container {padding-top: 2rem; max-width: 1100px;}
+    h1, h2, h3 {color: #16324f;}
+    .subtitulo {color: #4a6572; font-size: 1.02rem; margin-top: -0.4rem;}
+    .selo-simulado {
+        display: inline-block; background: #fdf3d8; color: #7a5c00;
+        border: 1px solid #e3c766; border-radius: 999px;
+        padding: 0.15rem 0.7rem; font-size: 0.82rem; font-weight: 600;
+    }
+    .kpi-grid {display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1rem 0 0.4rem;}
+    .kpi {
+        flex: 1 1 150px; background: #ffffff; border: 1px solid #dbe6ec;
+        border-top: 4px solid #1b7f79; border-radius: 12px;
+        padding: 0.9rem 1rem; box-shadow: 0 1px 4px rgba(22,50,79,0.06);
+    }
+    .kpi.dourado {border-top-color: #c9a227;}
+    .kpi .rotulo {color: #4a6572; font-size: 0.82rem; font-weight: 600;
+        text-transform: uppercase; letter-spacing: 0.03em;}
+    .kpi .valor {color: #16324f; font-size: 1.65rem; font-weight: 700; line-height: 1.25;}
+    .kpi .detalhe {color: #6b8595; font-size: 0.82rem;}
+    .meta-caixa {
+        background: #f2f7f9; border: 1px solid #dbe6ec; border-radius: 12px;
+        padding: 1rem 1.1rem; margin: 0.8rem 0 1.2rem;
+    }
+    .meta-barra {background: #dbe6ec; border-radius: 999px; height: 18px; overflow: hidden;}
+    .meta-preenchimento {
+        background: linear-gradient(90deg, #1b7f79, #25a39a);
+        height: 100%; border-radius: 999px;
+    }
+    .meta-texto {color: #16324f; font-weight: 600; margin-bottom: 0.45rem;}
+    .meta-detalhe {color: #4a6572; font-size: 0.9rem; margin-top: 0.45rem;}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.title("Retorno Interno de Material")
-st.caption("Dashboard de acompanhamento — dados simulados para portfólio.")
+st.markdown(
+    '<p class="subtitulo">Material que voltaria como descarte, reaproveitado '
+    "no processo: volume, economia estimada e qualidade da separação por área.</p>"
+    '<span class="selo-simulado">Dados simulados — projeto de portfólio</span>',
+    unsafe_allow_html=True,
+)
 
 # No Streamlit Cloud o filesystem é efêmero: o banco SQLite é (re)gerado
 # a partir do CSV versionado sempre que não existir.
@@ -47,13 +94,48 @@ with aba_painel:
 
     recorte = filtrar(df, areas=areas, meses=meses, destinos=destinos)
     m = metricas(recorte)
+    meta = progresso_meta(recorte)
 
-    col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Volume reaproveitado (t)", f"{m['volume_reaproveitado_t']:,.1f}")
-    col2.metric("Economia estimada (R$)", f"{m['economia_estimada_rs']:,.0f}")
-    col3.metric("Conformidade na origem (%)", f"{m['conformidade_pct']:.1f}")
-    col4.metric("Meta atingida (%)", f"{m['meta_pct']:.1f}")
-    st.caption(f"{m['registros']} registros no recorte selecionado.")
+    st.markdown(
+        f"""
+        <div class="kpi-grid">
+          <div class="kpi"><div class="rotulo">Volume reaproveitado</div>
+            <div class="valor">{m['volume_reaproveitado_t']:,.1f} t</div>
+            <div class="detalhe">retornou ao consumo interno</div></div>
+          <div class="kpi dourado"><div class="rotulo">Economia estimada</div>
+            <div class="valor">R$ {m['economia_estimada_rs']:,.0f}</div>
+            <div class="detalhe">insumo externo evitado (simulado)</div></div>
+          <div class="kpi"><div class="rotulo">Conformidade na origem</div>
+            <div class="valor">{m['conformidade_pct']:.1f}%</div>
+            <div class="detalhe">separado corretamente na área</div></div>
+          <div class="kpi"><div class="rotulo">Registros</div>
+            <div class="valor">{m['registros']}</div>
+            <div class="detalhe">entregas no recorte selecionado</div></div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # --- Meta x realizado ---------------------------------------------------
+    largura = min(meta["percentual"], 100.0)
+    if meta["atingida"]:
+        detalhe_meta = "Meta simulada atingida no recorte selecionado."
+    else:
+        detalhe_meta = (
+            f"Faltam {meta['falta_t']:,.1f} t para atingir a meta simulada "
+            f"de {meta['meta_t']:,.0f} t."
+        )
+    st.markdown(
+        f"""
+        <div class="meta-caixa">
+          <div class="meta-texto">Meta de reaproveitamento: {meta['percentual']:.1f}% atingido
+            ({meta['realizado_t']:,.1f} t de {meta['meta_t']:,.0f} t)</div>
+          <div class="meta-barra"><div class="meta-preenchimento" style="width:{largura:.1f}%"></div></div>
+          <div class="meta-detalhe">{detalhe_meta}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     if recorte.empty:
         st.warning("Nenhum registro para os filtros selecionados. Ajuste área, período ou destino na barra lateral.")
@@ -61,16 +143,54 @@ with aba_painel:
         st.subheader("Evolução da conformidade na origem (% conforme por mês)")
         evolucao = conformidade_mensal(recorte).rename("Conformidade (%)").to_frame()
         evolucao["Meta (%)"] = 90
-        st.line_chart(evolucao)
+        st.line_chart(evolucao, color=["#1b7f79", "#c9a227"])
 
         st.subheader("Volume reaproveitado por mês (t)")
-        st.bar_chart(volume_reaproveitado_mensal(recorte))
+        st.bar_chart(volume_reaproveitado_mensal(recorte), color="#1b7f79")
 
-        st.subheader("Conformidade da separação por área (%)")
-        st.bar_chart(conformidade_por_area(recorte))
+        # --- Ranking de áreas ----------------------------------------------
+        st.subheader("Ranking de áreas — conformidade na origem")
+        ranking = ranking_areas(recorte)
+        st.bar_chart(
+            ranking.set_index("area")["conformidade_pct"].rename("Conformidade (%)"),
+            color="#16324f",
+        )
+        tabela = ranking.copy()
+        tabela["Situação"] = tabela["situacao"].map(
+            {"ok": "● ok", "atenção": "● atenção"}
+        )
+        tabela = tabela.rename(columns={
+            "area": "Área",
+            "registros": "Entregas",
+            "conformidade_pct": "Conformidade (%)",
+            "volume_reaproveitado_t": "Reaproveitado (t)",
+            "volume_total_t": "Volume total (t)",
+        })[["Área", "Entregas", "Conformidade (%)",
+            "Reaproveitado (t)", "Volume total (t)", "Situação"]]
+        st.dataframe(
+            tabela.style.format({
+                "Conformidade (%)": "{:.1f}",
+                "Reaproveitado (t)": "{:,.1f}",
+                "Volume total (t)": "{:,.1f}",
+            }).apply(
+                lambda linha: [
+                    "background-color: #fdf3d8" if linha["Situação"].endswith("atenção") else ""
+                ] * len(linha),
+                axis=1,
+            ),
+            use_container_width=True, hide_index=True,
+        )
+        atencao = ranking[ranking["situacao"] == "atenção"]["area"].tolist()
+        if atencao:
+            st.caption(
+                f"Áreas abaixo de {LIMITE_CONFORMIDADE_PCT:.0f}% de conformidade "
+                f"(precisam de atenção): {', '.join(atencao)}."
+            )
+        else:
+            st.caption(f"Todas as áreas acima de {LIMITE_CONFORMIDADE_PCT:.0f}% de conformidade no recorte.")
 
         st.subheader("Destino do material (t)")
-        st.bar_chart(volume_por_destino(recorte))
+        st.bar_chart(volume_por_destino(recorte), color="#c9a227")
 
         st.subheader("Registros recentes")
         st.dataframe(recorte.sort_values("data", ascending=False).head(20), use_container_width=True)

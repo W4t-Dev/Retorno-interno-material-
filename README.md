@@ -8,9 +8,12 @@
 
 **👉 [Abrir o dashboard publicado](https://iwsdymsfiejffu7nzejmuq.streamlit.app/)**
 
-Dashboard em Streamlit com filtros por área, período e destino, evolução
-mensal da conformidade, formulário de registro de entregas e persistência em
-SQLite — tudo com dados simulados.
+Dashboard em Streamlit com visual clean (navy/teal), cartões de KPI,
+**meta x realizado** com barra de progresso (meta simulada de 1.800 t
+reaproveitadas), **ranking de áreas** por conformidade — destacando as que
+estão abaixo de 80% e precisam de atenção —, filtros por área, período e
+destino, evolução mensal da conformidade, formulário de registro de
+entregas e persistência em SQLite — tudo com dados simulados.
 
 ## O problema
 
@@ -108,6 +111,9 @@ https://iwsdymsfiejffu7nzejmuq.streamlit.app/
 - [x] Formulário de registro de entregas
 - [x] Migrar o CSV simulado para SQLite
 - [x] Publicar o dashboard no Streamlit Cloud — https://iwsdymsfiejffu7nzejmuq.streamlit.app/
+- [x] Visual clean com cartões de KPI e aviso de dados simulados
+- [x] Meta x realizado com barra de progresso (meta simulada)
+- [x] Ranking de áreas por conformidade, com alerta abaixo de 80%
 
 ## Tecnologias
 

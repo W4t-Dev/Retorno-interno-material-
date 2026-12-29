@@ -7,6 +7,7 @@ import pandas as pd
 
 PRECO_FICTICIO_T = 450  # R$/t de insumo externo evitado (valor simulado)
 META_T = 1800           # meta fictícia de volume reaproveitado (t)
+LIMITE_CONFORMIDADE_PCT = 80.0  # abaixo disso a área precisa de atenção (simulado)
 
 
 def preparar(df: pd.DataFrame) -> pd.DataFrame:
@@ -72,3 +73,50 @@ def volume_por_destino(df):
     if not len(df):
         return pd.Series(dtype=float, name="peso_t")
     return df.groupby("destino")["peso_t"].sum()
+
+
+def progresso_meta(df, meta_t=META_T):
+    """Meta x realizado do volume reaproveitado (meta simulada).
+
+    Retorna realizado, meta, % atingido (sem teto, para o texto) e
+    quanto falta em toneladas (0 quando a meta já foi atingida).
+    """
+    reaproveitado = df[df["destino"] == "consumo_interno"] if len(df) else df
+    realizado = float(reaproveitado["peso_t"].sum()) if len(reaproveitado) else 0.0
+    percentual = (100 * realizado / meta_t) if meta_t else 0.0
+    return {
+        "realizado_t": realizado,
+        "meta_t": float(meta_t),
+        "percentual": percentual,
+        "falta_t": max(0.0, float(meta_t) - realizado),
+        "atingida": realizado >= meta_t if meta_t else False,
+    }
+
+
+def ranking_areas(df, limite_pct=LIMITE_CONFORMIDADE_PCT):
+    """Ranking das áreas por conformidade na origem (dados simulados).
+
+    Uma linha por área, ordenada da maior para a menor conformidade
+    (desempate por volume reaproveitado), com volume total,
+    reaproveitado e situação: "ok" ou "atenção" (abaixo do limite).
+    """
+    colunas = ["area", "registros", "conformidade_pct",
+               "volume_reaproveitado_t", "volume_total_t", "situacao"]
+    if not len(df):
+        return pd.DataFrame(columns=colunas)
+    linhas = []
+    for area, grupo in df.groupby("area"):
+        reaproveitado = grupo[grupo["destino"] == "consumo_interno"]
+        conformidade = float(grupo["conforme"].mean() * 100)
+        linhas.append({
+            "area": area,
+            "registros": int(len(grupo)),
+            "conformidade_pct": conformidade,
+            "volume_reaproveitado_t": float(reaproveitado["peso_t"].sum()),
+            "volume_total_t": float(grupo["peso_t"].sum()),
+            "situacao": "ok" if conformidade >= limite_pct else "atenção",
+        })
+    ranking = pd.DataFrame(linhas, columns=colunas)
+    return ranking.sort_values(
+        ["conformidade_pct", "volume_reaproveitado_t"], ascending=False
+    ).reset_index(drop=True)
