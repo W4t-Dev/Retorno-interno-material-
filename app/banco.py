@@ -129,25 +129,50 @@ def validar_registro(registro):
     return erros
 
 
+def _gravar(conexao, registro):
+    data = registro["data"]
+    if isinstance(data, date):
+        data = data.isoformat()
+    area_id = _obter_ou_criar(conexao, "areas", str(registro["area"]).strip())
+    material_id = _obter_ou_criar(conexao, "materiais", str(registro["material"]).strip())
+    cursor = conexao.execute(
+        "INSERT INTO registros (data, area_id, material_id, peso_t, conforme, destino)"
+        " VALUES (?, ?, ?, ?, ?, ?)",
+        (data, area_id, material_id, float(registro["peso_t"]),
+         1 if registro.get("conforme") else 0, registro["destino"]),
+    )
+    return cursor.lastrowid
+
+
 def inserir_registro(registro, caminho_banco=CAMINHO_BANCO):
     """Valida e grava um registro; devolve o id. Levanta ValueError se inválido."""
     erros = validar_registro(registro)
     if erros:
         raise ValueError(" ".join(erros))
-    data = registro["data"]
-    if isinstance(data, date):
-        data = data.isoformat()
     conexao = _conectar(caminho_banco)
     try:
-        area_id = _obter_ou_criar(conexao, "areas", str(registro["area"]).strip())
-        material_id = _obter_ou_criar(conexao, "materiais", str(registro["material"]).strip())
-        cursor = conexao.execute(
-            "INSERT INTO registros (data, area_id, material_id, peso_t, conforme, destino)"
-            " VALUES (?, ?, ?, ?, ?, ?)",
-            (data, area_id, material_id, float(registro["peso_t"]),
-             1 if registro.get("conforme") else 0, registro["destino"]),
-        )
+        novo_id = _gravar(conexao, registro)
         conexao.commit()
-        return cursor.lastrowid
+        return novo_id
+    finally:
+        conexao.close()
+
+
+def inserir_registros(registros, caminho_banco=CAMINHO_BANCO):
+    """Valida e grava vários registros (importação de planilha).
+
+    Tudo ou nada: se algum registro for inválido, levanta ValueError
+    sem gravar nenhum. Devolve quantos registros foram gravados.
+    """
+    for registro in registros:
+        erros = validar_registro(registro)
+        if erros:
+            raise ValueError(" ".join(erros))
+    conexao = _conectar(caminho_banco)
+    try:
+        for registro in registros:
+            _gravar(conexao, registro)
+        conexao.commit()
+        return len(registros)
     finally:
         conexao.close()

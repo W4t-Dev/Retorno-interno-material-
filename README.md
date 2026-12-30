@@ -13,7 +13,8 @@ Dashboard em Streamlit com visual clean (navy/teal), cartões de KPI,
 reaproveitadas), **ranking de áreas** por conformidade — destacando as que
 estão abaixo de 80% e precisam de atenção —, filtros por área, período e
 destino, evolução mensal da conformidade, formulário de registro de
-entregas e persistência em SQLite — tudo com dados simulados.
+entregas, **importação e exportação de planilha** (Excel/CSV) e
+persistência em SQLite — tudo com dados simulados.
 
 ## O problema
 
@@ -70,6 +71,10 @@ registro de retorno interno, com dados simulados:
   separada da interface para ser testável.
 - `app/banco.py` — persistência em SQLite: gera o banco a partir do CSV
   simulado, carrega os registros e grava novas entregas com validação.
+- `app/planilha.py` — importação e exportação de planilha: lê Excel/CSV
+  no formato brasileiro (vírgula decimal, data dd/mm/aaaa), valida linha
+  a linha apontando os problemas, gera o modelo para baixar e exporta o
+  recorte filtrado em CSV ou Excel.
 - `dados/criar_banco.py` — script de carga do banco (`python dados/criar_banco.py`).
 - `tests/` — testes automatizados da lógica e do banco.
 
@@ -86,7 +91,12 @@ versionado). Tem filtros na barra lateral (área, período/mês e destino);
 métricas e gráficos são recalculados sobre o recorte selecionado, incluindo
 o gráfico de evolução mensal da conformidade na origem. Na aba
 **Registrar entrega**, um formulário grava novas entregas no banco e as
-métricas refletem o registro na hora.
+métricas refletem o registro na hora. Na aba **Importar / Exportar** dá
+para baixar um modelo de planilha, enviar o arquivo preenchido (Excel ou
+CSV), conferir a prévia com as linhas problemáticas apontadas e confirmar
+a importação — os registros entram no banco e já aparecem nos KPIs,
+gráficos, ranking e meta. Na mesma aba, o recorte filtrado pode ser
+baixado em CSV ou Excel, em formato brasileiro.
 
 ### Como rodar os testes
 
@@ -99,9 +109,9 @@ python -m unittest discover -s tests
 O dashboard está publicado no **Streamlit Cloud**:
 https://iwsdymsfiejffu7nzejmuq.streamlit.app/
 
-> Observação: registros feitos pelo formulário na nuvem não persistem entre
-> reinicializações do app (filesystem efêmero) — é uma demonstração com
-> dados simulados.
+> Observação: registros feitos pelo formulário ou importados por planilha
+> na nuvem não persistem entre reinicializações do app (filesystem
+> efêmero) — é uma demonstração com dados simulados.
 
 ## Roadmap
 
@@ -114,6 +124,8 @@ https://iwsdymsfiejffu7nzejmuq.streamlit.app/
 - [x] Visual clean com cartões de KPI e aviso de dados simulados
 - [x] Meta x realizado com barra de progresso (meta simulada)
 - [x] Ranking de áreas por conformidade, com alerta abaixo de 80%
+- [x] Importação de planilha (Excel/CSV) com modelo, validação e prévia
+- [x] Exportação do recorte filtrado em CSV e Excel
 
 ## Tecnologias
 

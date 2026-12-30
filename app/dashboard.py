@@ -4,6 +4,7 @@ Rode com: streamlit run app/dashboard.py
 A lógica de filtragem/métricas fica em app/logica.py (testável) e a
 persistência em app/banco.py (SQLite gerado do CSV simulado).
 """
+import hashlib
 import sys
 from datetime import date
 from pathlib import Path
@@ -12,7 +13,20 @@ import pandas as pd
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from banco import DESTINOS, carregar_registros, garantir_banco, inserir_registro  # noqa: E402
+from banco import (  # noqa: E402
+    DESTINOS,
+    carregar_registros,
+    garantir_banco,
+    inserir_registro,
+    inserir_registros,
+)
+from planilha import (  # noqa: E402
+    exportar_csv_bytes,
+    exportar_excel_bytes,
+    ler_planilha,
+    modelo_planilha_bytes,
+    validar_planilha,
+)
 from logica import (  # noqa: E402
     LIMITE_CONFORMIDADE_PCT,
     conformidade_mensal,
@@ -141,7 +155,9 @@ st.markdown(
 caminho_banco = garantir_banco()
 df = preparar(carregar_registros(caminho_banco))
 
-aba_painel, aba_registro = st.tabs(["Painel", "Registrar entrega"])
+aba_painel, aba_registro, aba_planilha = st.tabs(
+    ["Painel", "Registrar entrega", "Importar / Exportar"]
+)
 
 with aba_painel:
     # --- Filtros (barra lateral) -------------------------------------------
@@ -309,3 +325,111 @@ with aba_registro:
         else:
             st.success("Entrega registrada! Veja o efeito nas métricas da aba Painel.")
             st.rerun()
+
+with aba_planilha:
+    st.subheader("Importar planilha de entregas")
+    st.info(
+        "Demonstração com dados simulados. Os registros importados entram "
+        "no banco SQLite do app e já refletem nos KPIs, gráficos, ranking "
+        "e meta da aba Painel — mas, na nuvem (Streamlit Cloud), eles não "
+        "persistem entre reinicializações do app. Não envie dados reais."
+    )
+    st.markdown(
+        "1. Baixe o modelo, preencha com as entregas e salve.  \n"
+        "2. Envie o arquivo (.xlsx ou .csv) aqui embaixo.  \n"
+        "3. Confira a prévia — linhas com problema são apontadas e ficam "
+        "de fora — e confirme a importação."
+    )
+    st.download_button(
+        "Baixar modelo de planilha (.xlsx)",
+        data=modelo_planilha_bytes(),
+        file_name="modelo-retorno-interno.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    )
+
+    arquivo = st.file_uploader(
+        "Enviar planilha preenchida", type=["xlsx", "csv"],
+        help="Colunas: data, area, material, peso_t, conforme, destino.",
+    )
+    if arquivo is not None:
+        conteudo = arquivo.getvalue()
+        assinatura = hashlib.sha256(conteudo).hexdigest()
+        ja_importado = st.session_state.get("planilha_importada") == assinatura
+        try:
+            validos, invalidos = validar_planilha(
+                ler_planilha(conteudo, arquivo.name)
+            )
+        except ValueError as erro:
+            st.error(str(erro))
+        else:
+            st.markdown(
+                f"**Prévia:** {formatar_numero_br(len(validos), 0)} registro(s) "
+                f"pronto(s) para importar, "
+                f"{formatar_numero_br(len(invalidos), 0)} linha(s) com problema."
+            )
+            if validos:
+                previa = pd.DataFrame(validos)
+                previa["data"] = pd.to_datetime(previa["data"]).dt.strftime("%d/%m/%Y")
+                previa["conforme"] = previa["conforme"].map({True: "sim", False: "não"})
+                previa["destino"] = previa["destino"].str.replace("_", " ")
+                st.dataframe(
+                    previa.style.format(
+                        {"peso_t": lambda v: formatar_numero_br(v, 2)}),
+                    use_container_width=True, hide_index=True,
+                )
+            if invalidos:
+                st.warning("Linhas que ficarão de fora (corrija e reenvie se quiser):")
+                st.dataframe(
+                    pd.DataFrame(invalidos).rename(
+                        columns={"linha": "Linha", "motivo": "Motivo"}),
+                    use_container_width=True, hide_index=True,
+                )
+            if ja_importado:
+                st.success(
+                    "Este arquivo já foi importado nesta sessão. "
+                    "Veja o efeito na aba Painel."
+                )
+            elif validos and st.button(
+                f"Confirmar importação de {len(validos)} registro(s)",
+                type="primary",
+            ):
+                try:
+                    total = inserir_registros(validos, caminho_banco=caminho_banco)
+                except ValueError as erro:
+                    st.error(str(erro))
+                else:
+                    st.session_state["planilha_importada"] = assinatura
+                    st.success(
+                        f"{total} registro(s) importado(s)! "
+                        "Veja o efeito nos KPIs e gráficos da aba Painel."
+                    )
+                    st.rerun()
+
+    st.divider()
+    st.subheader("Exportar dados filtrados")
+    st.markdown(
+        f"Baixa os **{formatar_numero_br(len(recorte), 0)} registro(s)** do "
+        "recorte selecionado nos filtros da aba Painel (área, período e "
+        "destino), já em formato brasileiro. O arquivo exportado pode ser "
+        "reimportado aqui mesmo."
+    )
+    nome_base = f"retorno-interno_{date.today().isoformat()}"
+    coluna_csv, coluna_excel = st.columns(2)
+    with coluna_csv:
+        st.download_button(
+            "Baixar CSV",
+            data=exportar_csv_bytes(recorte),
+            file_name=f"{nome_base}.csv",
+            mime="text/csv",
+            disabled=recorte.empty,
+        )
+    with coluna_excel:
+        st.download_button(
+            "Baixar Excel (.xlsx)",
+            data=exportar_excel_bytes(recorte),
+            file_name=f"{nome_base}.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            disabled=recorte.empty,
+        )
+    if recorte.empty:
+        st.caption("Nenhum registro no recorte atual — ajuste os filtros para exportar.")
