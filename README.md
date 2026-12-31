@@ -104,6 +104,17 @@ baixado em CSV ou Excel, em formato brasileiro.
 python -m unittest discover -s tests
 ```
 
+### Docker
+
+Para rodar o dashboard com Docker, sem instalar nada na máquina:
+
+```bash
+docker build -t retorno-interno .
+docker run --rm -p 8501:8501 retorno-interno
+```
+
+Depois é só abrir http://localhost:8501 no navegador.
+
 ## Publicação
 
 O dashboard está publicado no **Streamlit Cloud**:
@@ -126,6 +137,8 @@ https://iwsdymsfiejffu7nzejmuq.streamlit.app/
 - [x] Ranking de áreas por conformidade, com alerta abaixo de 80%
 - [x] Importação de planilha (Excel/CSV) com modelo, validação e prévia
 - [x] Exportação do recorte filtrado em CSV e Excel
+- [ ] CI no GitHub Actions rodando os testes a cada push
+- [x] Dockerfile para rodar o dashboard em container
 
 ## Tecnologias
 
