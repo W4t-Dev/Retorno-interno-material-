@@ -1,155 +1,97 @@
-# Reaproveitamento de Material Interno em Planta Siderúrgica
+# Retorno Interno de Material
 
-> Case de portfólio anonimizado. Nenhum dado interno de empresa é divulgado aqui:
-> os registros usados no código são **simulados** e os resultados reais são
-> descritos apenas de forma qualitativa.
+[Ver o dashboard](https://iwsdymsfiejffu7nzejmuq.streamlit.app/)
 
-## 🚀 Demonstração ao vivo
+Trabalho em siderurgia desde 2018, hoje como classificador de materiais.
+Este projeto nasceu de um problema que eu e um colega vivíamos na
+operação: material aproveitável chegava misturado, sem identificação, e
+acabava descartado — enquanto a planta comprava insumo de fora.
 
-**👉 [Abrir o dashboard publicado](https://iwsdymsfiejffu7nzejmuq.streamlit.app/)**
+A gente montou um processo para esse material voltar ao consumo interno:
+cada área separa o próprio material na origem, com critério claro do que
+pode ser reaproveitado, responsável definido por área e registro mensal
+do volume. Nossa frente foi principalmente a identificação do material e
+o treinamento dos motoristas que faziam as entregas. Eram umas seis ou
+sete áreas entregando material não conforme, e a maior dificuldade foi
+fazer a separação certa na origem.
 
-Dashboard em Streamlit com visual clean (navy/teal), cartões de KPI,
-**meta x realizado** com barra de progresso (meta simulada de 1.800 t
-reaproveitadas), **ranking de áreas** por conformidade — destacando as que
-estão abaixo de 80% e precisam de atenção —, filtros por área, período e
-destino, evolução mensal da conformidade, formulário de registro de
-entregas, **importação e exportação de planilha** (Excel/CSV) e
-persistência em SQLite — tudo com dados simulados.
+Com o tempo, o material passou a chegar identificado e ir para o lugar
+certo, sem precisar de máquina refazendo a separação. Foram milhares de
+toneladas reaproveitadas e uma economia relevante, validada internamente.
 
-## O problema
+O que aprendi: o problema raramente é o material. É a falta de critério,
+de responsável e de registro.
 
-Material metálico gerado durante a produção chegava misturado e sem
-identificação, gerando retrabalho de separação e descarte do que poderia
-voltar ao processo — enquanto a planta comprava insumo externo para suprir
-a produção.
+## Este repositório
 
-## Minha atuação
+Aqui está a versão de portfólio do controle desse projeto. Os dados são
+simulados — nenhum número interno da empresa aparece aqui.
 
-A ideia do projeto nasceu de uma dificuldade que eu e um colega vivíamos na
-operação. Fomos coautores da proposta de retorno interno e assumimos
-principalmente a frente de **identificação do material** e **treinamento dos
-motoristas** que faziam as entregas, trabalhando com cerca de seis a sete
-áreas que entregavam materiais não conformes.
+O dashboard é em Streamlit, com os registros num banco SQLite. Dá para
+filtrar por área, mês e destino, ver a meta de reaproveitamento contra o
+realizado (meta simulada de 1.800 t), o ranking das áreas por
+conformidade e a evolução mensal da separação. Também tem formulário
+para registrar entrega e uma aba para importar e exportar planilha
+(Excel/CSV no formato brasileiro, com validação linha a linha e prévia
+antes de gravar).
 
-A maior dificuldade foi fazer essas áreas separarem o material corretamente
-na origem. Com critério claro de descarte, orientação dos motoristas,
-responsável definido por área e registro mensal do ganho, o material passou
-a chegar identificado e ser destinado ao local correto — sem precisar
-colocar máquinas para refazer o serviço de separação.
+Arquivos principais:
 
-## A solução implantada
+- `dados/registros_simulados.csv` — entregas fictícias por área, material,
+  peso, conformidade e destino
+- `sql/schema.sql` e `sql/consultas.sql` — modelagem do banco e consultas
+  de volume, conformidade e economia estimada
+- `app/dashboard.py` — a tela do dashboard
+- `app/logica.py` — as contas, separadas da tela para dar para testar
+- `app/banco.py` — o SQLite: cria o banco a partir do CSV e grava as
+  entregas novas
+- `app/planilha.py` — importação e exportação de planilha
+- `tests/` — testes automatizados da lógica, do banco e da planilha
 
-1. **Triagem na área** — cada área separa o próprio material na origem.
-2. **Critério de descarte** — padrão claro do que pode ser reaproveitado.
-3. **Direcionamento ao consumo interno** — material aproveitável volta ao processo.
-4. **Responsável por área** — uma referência definida em cada área.
-5. **Registro mensal** — volume e ganho acompanhados mês a mês.
-
-## Resultados
-
-- Milhares de toneladas reaproveitadas.
-- Economia relevante validada internamente (valores omitidos por confidencialidade).
-- Fim do retrabalho de separação com máquinas.
-- Menos dependência de compra de insumo externo e áreas mais organizadas.
-
-**Aprendizado central:** o problema raramente é o material — é a falta de
-critério, responsável e registro.
-
-## Evolução com tecnologia (este repositório)
-
-Para evoluir o controle do projeto, desenvolvi uma versão digital do
-registro de retorno interno, com dados simulados:
-
-- `dados/registros_simulados.csv` — registros fictícios de entregas por área,
-  tipo de material, peso, conformidade e destino.
-- `sql/schema.sql` — modelagem do banco (áreas, materiais e registros).
-- `sql/consultas.sql` — consultas de volume por área e mês, percentual de
-  conformidade, evolução da qualidade da separação e economia estimada.
-- `app/dashboard.py` — dashboard em Streamlit com indicadores, gráficos,
-  acompanhamento de meta e aba de registro de entregas (formulário).
-- `app/logica.py` — lógica pura (filtragem, métricas, conformidade mensal),
-  separada da interface para ser testável.
-- `app/banco.py` — persistência em SQLite: gera o banco a partir do CSV
-  simulado, carrega os registros e grava novas entregas com validação.
-- `app/planilha.py` — importação e exportação de planilha: lê Excel/CSV
-  no formato brasileiro (vírgula decimal, data dd/mm/aaaa), valida linha
-  a linha apontando os problemas, gera o modelo para baixar e exporta o
-  recorte filtrado em CSV ou Excel.
-- `dados/criar_banco.py` — script de carga do banco (`python dados/criar_banco.py`).
-- `tests/` — testes automatizados da lógica e do banco.
-
-### Como rodar o dashboard
+## Como rodar
 
 ```bash
 pip install -r requirements.txt
 streamlit run app/dashboard.py
 ```
 
-O dashboard lê os registros de um banco **SQLite** gerado automaticamente
-a partir do CSV simulado na primeira execução (o arquivo `.db` não é
-versionado). Tem filtros na barra lateral (área, período/mês e destino);
-métricas e gráficos são recalculados sobre o recorte selecionado, incluindo
-o gráfico de evolução mensal da conformidade na origem. Na aba
-**Registrar entrega**, um formulário grava novas entregas no banco e as
-métricas refletem o registro na hora. Na aba **Importar / Exportar** dá
-para baixar um modelo de planilha, enviar o arquivo preenchido (Excel ou
-CSV), conferir a prévia com as linhas problemáticas apontadas e confirmar
-a importação — os registros entram no banco e já aparecem nos KPIs,
-gráficos, ranking e meta. Na mesma aba, o recorte filtrado pode ser
-baixado em CSV ou Excel, em formato brasileiro.
+O banco SQLite é criado sozinho na primeira execução, a partir do CSV
+simulado. Na versão publicada, o que você registrar ou importar não fica
+salvo quando o app reinicia — é demonstração, com dado simulado.
 
-### Como rodar os testes
+Testes:
 
 ```bash
 python -m unittest discover -s tests
 ```
 
-### Docker
-
-Para rodar o dashboard com Docker, sem instalar nada na máquina:
+Com Docker:
 
 ```bash
 docker build -t retorno-interno .
 docker run --rm -p 8501:8501 retorno-interno
 ```
 
-Depois é só abrir http://localhost:8501 no navegador.
+Depois é abrir http://localhost:8501.
 
-## Publicação
+## O que já fiz e o que falta
 
-O dashboard está publicado no **Streamlit Cloud**:
-https://iwsdymsfiejffu7nzejmuq.streamlit.app/
-
-> Observação: registros feitos pelo formulário ou importados por planilha
-> na nuvem não persistem entre reinicializações do app (filesystem
-> efêmero) — é uma demonstração com dados simulados.
-
-## Roadmap
-
-- [x] Filtros por área, período e destino no dashboard
-- [x] Gráfico de evolução mensal da conformidade na origem
-- [x] Testes automatizados da lógica e do banco
-- [x] Formulário de registro de entregas
-- [x] Migrar o CSV simulado para SQLite
-- [x] Publicar o dashboard no Streamlit Cloud — https://iwsdymsfiejffu7nzejmuq.streamlit.app/
-- [x] Visual clean com cartões de KPI e aviso de dados simulados
-- [x] Meta x realizado com barra de progresso (meta simulada)
-- [x] Ranking de áreas por conformidade, com alerta abaixo de 80%
-- [x] Importação de planilha (Excel/CSV) com modelo, validação e prévia
-- [x] Exportação do recorte filtrado em CSV e Excel
+- [x] Filtros por área, mês e destino
+- [x] Evolução mensal da conformidade
+- [x] Registro de entrega pelo formulário
+- [x] Banco SQLite no lugar do CSV solto
+- [x] Meta x realizado e ranking das áreas
+- [x] Importar e exportar planilha, com validação
+- [x] Testes automatizados e Dockerfile
+- [x] Publicado no Streamlit Cloud
 - [ ] CI no GitHub Actions rodando os testes a cada push
-- [x] Dockerfile para rodar o dashboard em container
+- [ ] Versão em Power BI, com modelo estrela e DAX
 
 ## Tecnologias
 
-Python · SQL · SQLite · Streamlit · Pandas
+Python, SQL, SQLite, Streamlit e Pandas.
 
-## Sobre mim
+## Contato
 
-Operador de processo siderúrgico com atuação como classificador, estudante de
-Análise e Desenvolvimento de Sistemas, em transição para desenvolvimento e
-liderança — unindo experiência de operação industrial com Python, dados e
-automação de processos.
-
-- LinkedIn: https://www.linkedin.com/in/igor-costa-de-oliveira
-- GitHub: https://github.com/W4t-Dev
+[LinkedIn](https://www.linkedin.com/in/igor-costa-de-oliveira) ·
+[GitHub](https://github.com/W4t-Dev)
